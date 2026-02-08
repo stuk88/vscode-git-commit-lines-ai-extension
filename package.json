@@ -1,0 +1,122 @@
+{
+  "name": "git-commit-lines-ai",
+  "displayName": "Git Commit Lines AI",
+  "description": "A VS Code Copilot Chat AI tool that enables partial/selective git commits by specifying exact line ranges. Perfect for committing only specific changes from a file.",
+  "version": "0.0.1",
+  "publisher": "stasarshanski",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stuk88/vscode-git-commit-lines-ai-extension"
+  },
+  "homepage": "https://github.com/stuk88/vscode-git-commit-lines-ai-extension#readme",
+  "bugs": {
+    "url": "https://github.com/stuk88/vscode-git-commit-lines-ai-extension/issues"
+  },
+  "keywords": [
+    "git",
+    "commit",
+    "partial commit",
+    "line commit",
+    "copilot",
+    "ai",
+    "chat",
+    "selective commit",
+    "hunk"
+  ],
+  "engines": {
+    "vscode": "^1.108.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguageModelTool:git_commit_lines"
+  ],
+  "main": "./out/extension.js",
+  "enabledApiProposals": [],
+  "contributes": {
+    "commands": [],
+    "languageModelTools": [
+      {
+        "name": "git_commit_lines",
+        "tags": [
+          "git",
+          "commit",
+          "partial",
+          "lines",
+          "stage"
+        ],
+        "toolReferenceName": "commitLines",
+        "displayName": "Git Commit Lines",
+        "modelDescription": "Commits specific line ranges from files in a git repository. Use this tool when the user wants to commit only certain lines or sections of code from files, not entire files. Accepts a commit message and an array of file ranges (each with file path, start line, and end line). This enables partial/selective commits.",
+        "canBeReferencedInPrompt": true,
+        "icon": "$(git-commit)",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "commitMessage": {
+              "type": "string",
+              "description": "The commit message for the git commit"
+            },
+            "ranges": {
+              "type": "array",
+              "description": "Array of file ranges to commit",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "description": "Relative or absolute path to the file"
+                  },
+                  "startLine": {
+                    "type": "number",
+                    "description": "The starting line number (1-based)"
+                  },
+                  "endLine": {
+                    "type": "number",
+                    "description": "The ending line number (1-based, inclusive)"
+                  }
+                },
+                "required": [
+                  "file",
+                  "startLine",
+                  "endLine"
+                ]
+              }
+            },
+            "repoPath": {
+              "type": "string",
+              "description": "Optional path to the git repository root. Defaults to workspace root."
+            }
+          },
+          "required": [
+            "commitMessage",
+            "ranges"
+          ]
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "update-proposed-api": "vscode-dts dev"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.108.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.7.1",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0",
+    "vscode-dts": "^0.3.3"
+  }
+}
