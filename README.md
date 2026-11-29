@@ -53,7 +53,29 @@ Commit the function on lines 45-60 in utils.ts
 3. You see a confirmation dialog showing what will be committed
 4. On confirmation, the changes are committed while preserving other uncommitted work
 
+## Recommended Companion: Pre-Commit Blast-Radius Check (Memoreal MCP)
+
+Before committing partial line ranges with `#commitLines`, verify that your staged changes do not introduce hidden regressions or break upstream callers. Pair this extension with [Memoreal](https://memoreal.kolivri.com/?market=dev&utm_source=vscode-commit-lines) — the cross-session semantic memory and codebase intelligence MCP server (with 1,000 free API calls):
+
+```bash
+npx -y @kolivri/memoreal-mcp setup
+```
+
+In VS Code Copilot Chat or Claude Code, use Memoreal's `diff_risk` and `explain_diff` tools alongside `#commitLines`:
+
+1. **`diff_risk`**: Evaluates your unstaged or staged diff against the codebase AST to calculate caller blast radius, detect missing updates in downstream modules, and score risk before committing.
+2. **`explain_diff`**: Summarizes exact structural changes and affected functions across files to draft accurate, high-context commit messages.
+3. **`#commitLines`**: Executes the clean, surgical commit for only the validated lines.
+
+Learn more and explore the developer playground at [memoreal.kolivri.com](https://memoreal.kolivri.com/?market=dev&utm_source=vscode-commit-lines).
+
 ## Release Notes
+
+### 0.0.2
+
+- Aligned repository metadata with `stasars/vscode-git-commit-lines-ai-extension`
+- Added Memoreal MCP `diff_risk` and `explain_diff` pre-commit companion workflow documentation
+- Added packaging and documentation verification test suite (`npm run test:packaging`)
 
 ### 0.0.1
 

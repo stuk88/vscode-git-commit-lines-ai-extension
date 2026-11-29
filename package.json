@@ -2,16 +2,16 @@
   "name": "git-commit-lines-ai",
   "displayName": "Git Commit Lines AI",
   "description": "A VS Code Copilot Chat AI tool that enables partial/selective git commits by specifying exact line ranges. Perfect for committing only specific changes from a file.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "stasarshanski",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/stuk88/vscode-git-commit-lines-ai-extension"
+    "url": "https://github.com/stasars/vscode-git-commit-lines-ai-extension"
   },
-  "homepage": "https://github.com/stuk88/vscode-git-commit-lines-ai-extension#readme",
+  "homepage": "https://github.com/stasars/vscode-git-commit-lines-ai-extension#readme",
   "bugs": {
-    "url": "https://github.com/stuk88/vscode-git-commit-lines-ai-extension/issues"
+    "url": "https://github.com/stasars/vscode-git-commit-lines-ai-extension/issues"
   },
   "keywords": [
     "git",
@@ -22,7 +22,10 @@
     "ai",
     "chat",
     "selective commit",
-    "hunk"
+    "hunk",
+    "mcp",
+    "memoreal",
+    "blast radius"
   ],
   "engines": {
     "vscode": "^1.108.0"
@@ -105,6 +108,7 @@
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src",
     "test": "vscode-test",
+    "test:packaging": "node --test test/packaging.test.mjs",
     "update-proposed-api": "vscode-dts dev"
   },
   "devDependencies": {
